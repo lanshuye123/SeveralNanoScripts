@@ -1,0 +1,10 @@
+_site/
+build-report.json
+build-summary.md
+__pycache__/
+*.py[cod]
+.tmp/
+.venv/
+venv/
+node_modules/
+.DS_Store

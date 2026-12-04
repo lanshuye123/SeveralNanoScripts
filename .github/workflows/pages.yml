@@ -1,0 +1,113 @@
+name: 构建并发布计算台
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "*.py"
+      - "**/*.py"
+      - "web/**"
+      - "docs/**"
+      - "tools/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "README.md"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    paths:
+      - "*.py"
+      - "**/*.py"
+      - "web/**"
+      - "docs/**"
+      - "tools/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "README.md"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 扫描与构建
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装声明的依赖
+        run: |
+          if [ -f requirements.txt ]; then
+            python -m pip install --upgrade pip
+            python -m pip install -r requirements.txt
+          fi
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 运行单元测试
+        run: python -m unittest discover -s tests -v
+
+      - name: 检查前端脚本语法
+        run: |
+          for file in web/*.js; do
+            node --input-type=module --check < "$file"
+          done
+          python -m py_compile web/bootstrap.py
+
+      - name: 扫描脚本并构建站点
+        run: |
+          python tools/build_site.py \
+            --site-dir _site \
+            --report build-report.json \
+            --summary build-summary.md
+          cat build-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 上传构建报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: build-report.json
+          if-no-files-found: ignore
+
+      - name: 配置 Pages
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: 上传 Pages 制品
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: 部署
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
