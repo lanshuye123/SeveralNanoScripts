@@ -90,8 +90,6 @@ jobs:
       - name: 配置 Pages
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: 上传 Pages 制品
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'

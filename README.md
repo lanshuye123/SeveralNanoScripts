@@ -1,6 +1,6 @@
 # SeveralNanoScripts
 
-浏览器里的电子衍射计算台：[lanshuye123.github.io/SeveralNanoScripts](https://lanshuye123.github.io/SeveralNanoScripts/)
+浏览器里的电子衍射计算台：[blog.jamaccao.cn/SeveralNanoScripts](https://blog.jamaccao.cn/SeveralNanoScripts/)
 
 左侧选脚本，右侧是模拟终端。脚本由 GitHub Actions 自动扫描，Pyodide 在浏览器里的 Worker 中执行 Python，GitHub Pages 发布页面。终端支持交互输入、Python REPL，以及文件系统和本地目录挂载。
 

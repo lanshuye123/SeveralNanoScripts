@@ -1,6 +1,6 @@
 # 使用指南
 
-计算台地址：[lanshuye123.github.io/SeveralNanoScripts](https://lanshuye123.github.io/SeveralNanoScripts/)
+计算台地址：[blog.jamaccao.cn/SeveralNanoScripts](https://blog.jamaccao.cn/SeveralNanoScripts/)
 
 左侧列出仓库里所有可运行的 Python 脚本。右侧是一个模拟终端：输入命令、运行脚本、回答脚本的提问，和使用本机的 Python 命令行程序一致。
 

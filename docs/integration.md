@@ -288,7 +288,7 @@ Settings → Pages → Build and deployment → Source: GitHub Actions
 
 工作流请求 `contents: read`、`pages: write`、`id-token: write`。`configure-pages` 带 `enablement: true`，仓库尚未启用 Pages 时会尝试启用。组织策略禁止自动启用时，先手工设置来源，再重新运行工作流。
 
-站点使用相对路径，因此可以直接部署在 `https://账户.github.io/仓库名/` 下，不需要配置 base path。
+站点使用相对路径，因此可以直接部署在 `https://账户.github.io/仓库名/` 或自定义域名的项目路径下，不需要配置 base path。本项目当前地址是 `https://blog.jamaccao.cn/SeveralNanoScripts/`。
 
 GitHub Pages 不能自定义响应头，跨源隔离靠 `coi-serviceworker.js` 注入。HTTPS 是 Service Worker 的前提，GitHub Pages 默认满足。升级站点后 Service Worker 会更新；如果页面看起来仍是旧版本，强制刷新一次。
 
